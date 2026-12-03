@@ -169,7 +169,8 @@ local BAG_BUTTON = {
 
 -- The group tabs, as the classic character sheet's (source/next_tabs.py): its bevelled tabs turned on their side, rounded
 -- on their outer side, open toward the bag; darker until chosen, lit gold under the pointer. Next stretches a tab's art
--- over the tab, so every tab is 100 x 30 (Layout) and the art is drawn at twice that (200 x 60 of a 256 x 64 file).
+-- over the tab: every tab is 30 high and as wide as the widest group name, never under 100 (Layout), and the art is drawn
+-- at twice 100 x 30 (200 x 60 of a 256 x 64 file).
 -- Plain lights its tabs with the settings list's art (an Atlas, which would win over this Texture): WoWClassicBase drops it
 -- (false removes an inherited table) so the highlight here starts from nothing.
 local TAB_ART = { 0, 200 / 256, 0, 60 / 64 }
@@ -220,7 +221,6 @@ sonataNext:RegisterTheme({
     Footer = FOOTER,
     TabHeight = 30,
     TabMinWidth = 100,
-    TabMaxWidth = 100,
     -- Classic tabs do not slide out under the pointer (asked); the gold light shows it.
     TabHover = 0,
   },
